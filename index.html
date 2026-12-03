@@ -293,14 +293,9 @@
   .xpel-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;}
   @media(max-width:860px){.xpel-grid{grid-template-columns:1fr;}}
   .xpel-photo{position:relative; border-radius:8px; overflow:hidden; aspect-ratio:16/10; box-shadow:var(--shadow); border:1px solid var(--line); user-select:none;}
-  .xpel-photo img{width:100%; height:100%; object-fit:cover; display:block; pointer-events:none;}
-  .tint-glass{position:absolute; inset:0; pointer-events:none;
-    clip-path:polygon(39% 23.3%,48% 15.8%,58% 12.6%,70% 17.9%,85% 22.2%,93.5% 26.5%,93.5% 33%,84% 31.9%,72% 30.9%,60% 27.7%,48% 38.3%,34% 37.3%);
-    background:
-      linear-gradient(115deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 18%),
-      linear-gradient(135deg, rgba(8,8,9,.97), rgba(40,40,44,.55) 55%, rgba(120,120,126,.22));
-    mix-blend-mode:multiply; opacity:var(--tint-op,.78); transition:opacity .12s linear;
-  }
+  .xpel-photo img{width:100%; height:100%; object-fit:cover; object-position:50% 50%; display:block; pointer-events:none;}
+  .tint-svg{position:absolute; inset:0; width:100%; height:100%; pointer-events:none;}
+  .tint-svg #tintGlass{fill:#0a0b0d; opacity:var(--tint-op,.6); transition:opacity .12s linear;}
   .tint-controls{position:absolute; left:14px; right:14px; bottom:14px; display:flex; align-items:center; gap:12px;
     background:rgba(10,10,12,.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.08);
     border-radius:10px; padding:10px 14px;
@@ -518,7 +513,7 @@
       <div class="xpel-grid">
         <div class="xpel-photo reveal" id="xpelPhoto">
           <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80" alt="Carro com simulação de insulfilm cerâmico XPEL no vidro">
-          <div class="tint-glass" id="tintGlass"></div>
+          <svg class="tint-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="tintSoft" x="-1%" y="-1%" width="102%" height="102%"><feGaussianBlur stdDeviation="0.6"/></filter></defs><path id="tintGlass" filter="url(#tintSoft)" d="M553 166 L560 164 L600 164 L650 161 L700 159 L750 159 L800 160 L850 161 L862 164 L867 168 L863 180 L856 200 L848 225 L838 250 L828 270 L822 282 L800 283 L700 282 L600 281 L500 281 L450 281 L420 280 L406 278 L405 275 L414 265 L431 250 L454 230 L473 215 L493 200 L516 185 L541 172 Z M898 175 L905 173 L910 173 L920 171 L930 170 L937 170 L940 178 L947 195 L954 215 L960 235 L964 250 L962 255 L955 252 L940 249 L925 247 L910 247 L900 251 L895 262 L891 275 L890 282 L884 282 L884 275 L880 262 L877 245 L879 225 L880 205 L885 190 L892 178 Z M951 175 L960 176 L975 182 L990 190 L1000 197 L1005 201 L1010 207 L1014 212 L1016 216 L1022 230 L1027 245 L1030 255 L1029 259 L1015 263 L1000 267 L990 270 L984 269 L978 264 L975 262 L974 250 L970 235 L964 215 L957 195 L950 178 Z M1018 210 L1025 214 L1030 219 L1036 224 L1041 230 L1045 237 L1044 249 L1041 256 L1034 258 L1030 245 L1026 230 L1018 215 Z"/></svg>
           <div class="tint-controls">
             <span class="tint-label">Claridade do vidro</span>
             <input type="range" id="tintRange" min="5" max="90" value="35" step="1" aria-label="Arraste para simular a claridade do vidro com a película">
