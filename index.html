@@ -292,16 +292,32 @@
   .xpel-sub{color:var(--ink-dim); font-style:italic; font-size:1.05rem; margin-top:14px;}
   .xpel-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;}
   @media(max-width:860px){.xpel-grid{grid-template-columns:1fr;}}
-  .xpel-photo{border-radius:8px; overflow:hidden; aspect-ratio:16/10; box-shadow:var(--shadow); border:1px solid var(--line);}
-  .xpel-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+  .xpel-photo{position:relative; border-radius:8px; overflow:hidden; aspect-ratio:16/10; box-shadow:var(--shadow); border:1px solid var(--line); user-select:none;}
+  .xpel-photo img{width:100%; height:100%; object-fit:cover; display:block; pointer-events:none;}
+  .tint-glass{position:absolute; inset:0; pointer-events:none;
+    clip-path:polygon(46.9% 19%,50.8% 17%,65.9% 15.8%,80.9% 18.4%,97.6% 27.9%,97.6% 42.1%,84.9% 40.4%,74.7% 38%,69.1% 35.6%,53.3% 38%,39.8% 39.3%);
+    background:
+      linear-gradient(115deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 18%),
+      linear-gradient(135deg, rgba(8,8,9,.97), rgba(40,40,44,.55) 55%, rgba(120,120,126,.22));
+    mix-blend-mode:multiply; opacity:var(--tint-op,.78); transition:opacity .12s linear;
+  }
+  .tint-controls{position:absolute; left:14px; right:14px; bottom:14px; display:flex; align-items:center; gap:12px;
+    background:rgba(10,10,12,.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.08);
+    border-radius:10px; padding:10px 14px;
+  }
+  .tint-controls .tint-label{font-size:.72rem; font-weight:600; color:#d8d8da; letter-spacing:.02em; white-space:nowrap;}
+  .tint-controls input[type=range]{flex:1; accent-color:#f4c20d; min-height:28px;}
+  .tint-controls .tint-val{font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-style:italic; font-size:1.05rem; color:#fff; min-width:72px; text-align:right; white-space:nowrap;}
+  @media(max-width:460px){.tint-controls{padding:8px 10px; gap:8px;} .tint-controls .tint-label{display:none;}}
   .xpel-info p{color:var(--ink); font-size:1rem; line-height:1.65; max-width:52ch;}
   .xpel-swatches{display:flex; gap:10px; margin-top:30px; flex-wrap:wrap;}
   .xpel-swatch{
     width:64px; height:92px; border-radius:4px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:12px;
     background-color: color-mix(in srgb, #9a9a9a var(--tone), #0a0a0a);
-    box-shadow:var(--shadow); transition:transform .25s;
+    box-shadow:var(--shadow); transition:transform .25s; cursor:pointer; border:2px solid transparent;
   }
   .xpel-swatch:hover{transform:translateY(-5px);}
+  .xpel-swatch.active{border-color:#f4c20d;}
   .xpel-swatch span{font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:1.3rem; font-style:italic; color:#fff;}
   @media(max-width:460px){.xpel-swatch{width:56px; height:78px;}}
 
@@ -500,17 +516,24 @@
         <p class="xpel-sub">Proporciona máxima rejeição de raios UV e calor na cabine.</p>
       </div>
       <div class="xpel-grid">
-        <div class="xpel-photo reveal">
-          <img src="https://images.unsplash.com/photo-1605559911160-a3d95d53b2a9?auto=format&fit=crop&w=1000&q=80" alt="Caminhonetes com insulfilm cerâmico XPEL aplicado">
+        <div class="xpel-photo reveal" id="xpelPhoto">
+          <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80" alt="Carro com simulação de insulfilm cerâmico XPEL no vidro">
+          <div class="tint-glass" id="tintGlass"></div>
+          <div class="tint-controls">
+            <span class="tint-label">Claridade do vidro</span>
+            <input type="range" id="tintRange" min="5" max="90" value="35" step="1" aria-label="Arraste para simular a claridade do vidro com a película">
+            <span class="tint-val" id="tintVal">VLT 35%</span>
+          </div>
         </div>
         <div class="xpel-info reveal">
           <p>A XPEL Prime XR e a Prime XR Plus oferecem o mais alto nível da indústria em proteção contra raios UV e rejeição de calor da cabine. Mantendo você, seus passageiros e os materiais do seu veículo frescos e confortáveis.</p>
+          <p style="font-size:.85rem; color:var(--ink-dim); margin-top:10px;">Arraste o controle na foto ou toque em uma tonalidade abaixo para ver como fica.</p>
           <div class="xpel-swatches">
-            <div class="xpel-swatch" style="--tone:78%"><span>70</span></div>
-            <div class="xpel-swatch" style="--tone:62%"><span>50</span></div>
-            <div class="xpel-swatch" style="--tone:46%"><span>35</span></div>
-            <div class="xpel-swatch" style="--tone:28%"><span>20</span></div>
-            <div class="xpel-swatch" style="--tone:12%"><span>05</span></div>
+            <div class="xpel-swatch" data-vlt="70" style="--tone:78%"><span>70</span></div>
+            <div class="xpel-swatch" data-vlt="50" style="--tone:62%"><span>50</span></div>
+            <div class="xpel-swatch active" data-vlt="35" style="--tone:46%"><span>35</span></div>
+            <div class="xpel-swatch" data-vlt="20" style="--tone:28%"><span>20</span></div>
+            <div class="xpel-swatch" data-vlt="5" style="--tone:12%"><span>05</span></div>
           </div>
           <a class="btn btn-primary magnet" style="margin-top:28px;" href="https://wa.me/5511978261099?text=Oi!%20Quero%20saber%20mais%20sobre%20a%20pel%C3%ADcula%20cer%C3%A2mica%20XPEL." target="_blank" rel="noopener">Quero película cerâmica</a>
         </div>
@@ -612,6 +635,30 @@
 </a>
 
 <script>
+  (function(){
+    var range = document.getElementById('tintRange');
+    var glass = document.getElementById('tintGlass');
+    var val = document.getElementById('tintVal');
+    var swatches = document.querySelectorAll('.xpel-swatch');
+    if(!range || !glass) return;
+    function apply(v){
+      v = Math.max(5, Math.min(90, Number(v) || 35));
+      var op = Math.max(.08, Math.min(.92, (1 - v/100) * 0.95));
+      glass.style.setProperty('--tint-op', op.toFixed(2));
+      val.textContent = 'VLT ' + v + '%';
+      swatches.forEach(function(s){ s.classList.toggle('active', Number(s.dataset.vlt) === v); });
+    }
+    range.addEventListener('input', function(){ apply(this.value); });
+    apply(range.value);
+    swatches.forEach(function(sw){
+      sw.addEventListener('click', function(){
+        var v = Number(sw.dataset.vlt) || 35;
+        range.value = v;
+        apply(v);
+      });
+    });
+  })();
+
   (function(){
     document.querySelectorAll('.bento-card').forEach(function(card){
       card.addEventListener('click', function(){
