@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Caio Insulfilm e Acessórios | Insulfilm, Som e Alarme a Domicílio em São Paulo</title>
-<meta name="description" content="Insulfilm, multimídia, alarme, módulo de vidro e envelopamento de teto, com instalação a domicílio em São Paulo. Orçamento rápido pelo WhatsApp.">
+<title>Caio Insulfilm e Acessórios | Insulfilm, Som e Alarme na Zona Leste de São Paulo</title>
+<meta name="description" content="Insulfilm, multimídia, alarme, módulo de vidro e envelopamento de teto, com instalação na loja: Estrada Itaquera Guaianazes, 1994, São Paulo. Orçamento rápido pelo WhatsApp.">
 <meta property="og:title" content="Caio Insulfilm e Acessórios">
-<meta property="og:description" content="Instalação de insulfilm, som, alarme e acessórios automotivos, com atendimento a domicílio em São Paulo.">
+<meta property="og:description" content="Instalação de insulfilm, som, alarme e acessórios automotivos. Loja na Estrada Itaquera Guaianazes, 1994, São Paulo.">
 <meta property="og:type" content="business.business">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
   "name": "Caio Insulfilm e Acessórios",
   "telephone": "+5511978261099",
   "areaServed": {"@type":"City","name":"São Paulo"},
-  "address": {"@type":"PostalAddress","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},
+  "address": {"@type":"PostalAddress","streetAddress":"Estrada Itaquera Guaianazes, 1994","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},
   "sameAs": ["https://www.instagram.com/flaviocaio_"],
   "priceRange": "$$",
   "makesOffer": [
@@ -248,7 +248,11 @@
   .domicilio-text{padding:90px 28px; display:flex; flex-direction:column; justify-content:center;}
   .domicilio-graphic{position:relative; min-height:360px; border-left:1px solid var(--line); overflow:hidden;}
   @media(max-width:860px){.domicilio-graphic{border-left:none; border-top:1px solid var(--line);}}
-  .domicilio-graphic img{width:100%; height:100%; object-fit:cover; display:block;}
+  .domicilio-graphic img,.domicilio-graphic iframe{width:100%; height:100%; min-height:360px; border:0; object-fit:cover; display:block;}
+  .loja-end{display:flex; gap:10px; align-items:flex-start; color:var(--ink) !important; font-weight:600; margin-bottom:26px !important;}
+  .loja-end svg{width:22px; height:22px; flex:none; color:var(--accent,#e33); margin-top:2px;}
+  .loja-acoes{display:flex; gap:12px; flex-wrap:wrap;}
+  .cta-end{display:block; margin-top:14px; color:var(--ink-dim); text-decoration:underline; text-underline-offset:3px;}
   .domicilio-text h2{margin-bottom:18px;}
   .domicilio-text p{color:var(--ink-dim); max-width:46ch; margin-bottom:30px; font-size:1.02rem; line-height:1.6;}
 
@@ -364,7 +368,7 @@
       <a href="#servicos">Serviços</a>
       <a href="#xpel">Película XPEL</a>
       <a href="#porque">Diferenciais</a>
-      <a href="#domicilio">Atendimento</a>
+      <a href="#loja">Localização</a>
       <a href="#contato">Contato</a>
       <a href="#gestao">Gestão</a>
     </div>
@@ -384,14 +388,14 @@
       <div>
         <div class="hero-logo-slot" id="heroLogoSlot"></div>
         <span class="eyebrow">Insulfilm · Som · Alarme · Vidro — São Paulo</span>
-        <h1 class="hero-title"><span class="line"><span>Proteção que</span></span><span class="line"><span>vai até <span class="accent-word">você</span>.</span></span></h1>
+        <h1 class="hero-title"><span class="line"><span>Proteção que</span></span><span class="line"><span>seu carro <span class="accent-word">merece</span>.</span></span></h1>
       </div>
       <div class="hero-photo">
         <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=900&q=80" alt="Insulfilm aplicado em vidro de carro">
       </div>
     </div>
     <div class="wrap hero-foot">
-      <p class="hero-lead">Instalação de insulfilm, multimídia, alarme, módulo de vidro e envelopamento de teto. A gente leva o serviço até o seu endereço em São Paulo.</p>
+      <p class="hero-lead">Instalação de insulfilm, multimídia, alarme, módulo de vidro e envelopamento de teto. Venha até a nossa loja: Estrada Itaquera Guaianazes, 1994, São Paulo.</p>
       <div class="hero-actions">
         <a class="btn btn-primary magnet" href="https://wa.me/5511978261099?text=Oi!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.3 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4C6.6 7.4 6 8 6 9.3c0 1.3.9 2.6 1.1 2.8.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"/></svg>
@@ -415,7 +419,7 @@
         <div>
           <h2 class="reveal">Tudo que seu<br>carro precisa</h2>
         </div>
-        <p class="reveal">Instalações completas, feitas no seu endereço, com equipamento próprio e acabamento profissional.</p>
+        <p class="reveal">Instalações completas na nossa loja, com equipamento próprio e acabamento profissional.</p>
       </div>
       <div class="bento">
         <div class="bento-card spot reveal">
@@ -461,8 +465,8 @@
       </div>
       <div class="why-rows">
         <div class="why-row reveal">
-          <h3>Vai até você</h3>
-          <p>Atendimento a domicílio em toda São Paulo, sem precisar levar o carro a lugar nenhum.</p>
+          <h3>Loja própria</h3>
+          <p>Estrutura própria na Estrada Itaquera Guaianazes, 1994, na Zona Leste. É só agendar e trazer o carro.</p>
         </div>
         <div class="why-row reveal">
           <h3>Tudo em um só lugar</h3>
@@ -476,15 +480,16 @@
     </div>
   </section>
 
-  <section id="domicilio" class="domicilio">
+  <section id="loja" class="domicilio">
     <div class="domicilio-inner">
       <div class="domicilio-text reveal">
-        <h2>A oficina<br>vai até você</h2>
-        <p>Escolha o horário e o endereço, a gente leva o equipamento e faz a instalação completa no local. Praticidade sem abrir mão do acabamento.</p>
-        <a class="btn btn-primary magnet" style="width:fit-content;" href="https://wa.me/5511978261099?text=Oi!%20Quero%20agendar%20um%20atendimento%20a%20domic%C3%ADlio." target="_blank" rel="noopener">Agendar horário</a>
+        <h2>Venha até<br>a loja</h2>
+        <p>Agende o seu horário pelo WhatsApp e traga o carro. A instalação é feita na loja, com equipamento próprio e acabamento profissional.</p>
+        <p class="loja-end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Estrada Itaquera Guaianazes, 1994<br>São Paulo, SP</span></p>
+        <div class="loja-acoes"><a class="btn btn-primary magnet" href="https://wa.me/5511978261099?text=Oi!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20loja." target="_blank" rel="noopener">Agendar horário</a><a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Estrada+Itaquera+Guaianazes,+1994,+S%C3%A3o+Paulo+-+SP" target="_blank" rel="noopener">Como chegar</a></div>
       </div>
       <div class="domicilio-graphic reveal">
-        <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1000&q=80" alt="Técnico instalando insulfilm em veículo a domicílio">
+        <iframe src="https://www.google.com/maps?q=Estrada+Itaquera+Guaianazes,+1994,+S%C3%A3o+Paulo+-+SP&amp;output=embed" title="Mapa da loja Caio Insulfilm e Acessórios" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </div>
   </section>
@@ -603,6 +608,7 @@
         Chamar no WhatsApp
       </a>
       <span class="phone-big">11 97826-1099</span>
+      <a class="cta-end" href="https://www.google.com/maps/dir/?api=1&amp;destination=Estrada+Itaquera+Guaianazes,+1994,+S%C3%A3o+Paulo+-+SP" target="_blank" rel="noopener">Estrada Itaquera Guaianazes, 1994 · São Paulo, SP</a>
     </div>
   </section>
 </main>
@@ -620,7 +626,7 @@
         </a>
       </div>
     </div>
-    <p class="footer-note">© 2026 Caio Insulfilm e Acessórios · São Paulo, SP · Atendimento a domicílio</p>
+    <p class="footer-note">© 2026 Caio Insulfilm e Acessórios · Estrada Itaquera Guaianazes, 1994 · São Paulo, SP</p>
     <a class="footer-gestao" href="#gestao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Área do gestor</a>
   </div>
 </footer>
