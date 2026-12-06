@@ -720,6 +720,12 @@
   .ind-f .btn{flex:0 0 auto}
   .ind-bar{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:250;background:var(--accent);color:#fff;font-weight:700;font-size:.86rem;padding:9px 16px;border-radius:999px;box-shadow:var(--shadow);max-width:92vw;text-align:center;animation:tabIn .5s ease}
   @media(max-width:600px){.ind-f .btn{flex:1;justify-content:center}}
+
+  .wa-help{position:fixed;left:12px;right:12px;bottom:84px;z-index:650;background:var(--card);color:var(--ink);border:1px solid var(--accent);border-radius:16px;padding:16px 40px 16px 16px;box-shadow:var(--shadow);animation:tabIn .35s ease}
+  .wa-help p{font-size:.9rem;line-height:1.5;margin-bottom:12px}
+  .wa-help div{display:flex;gap:8px;flex-wrap:wrap}
+  .wa-help .btn{padding:12px 16px;font-size:.8rem;flex:1;justify-content:center}
+  .wa-help>button{position:absolute;top:8px;right:10px;border:0;background:none;color:var(--ink-dim);font-size:1.4rem;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1509,7 +1515,15 @@
  function abrir(web){var d=deep(web);if(!d){location.href=web;return}
   var saiu=false,h=function(){if(document.hidden)saiu=true};document.addEventListener('visibilitychange',h);
   location.href=d;
-  setTimeout(function(){document.removeEventListener('visibilitychange',h);if(!saiu&&!document.hidden)location.href=web},1800)}
+  setTimeout(function(){document.removeEventListener('visibilitychange',h);if(!saiu&&!document.hidden)ajuda(d,web)},2500)}
+ function ajuda(d,web){var o=document.getElementById('waHelp');if(o)o.remove();
+  var b=document.createElement('div');b.id='waHelp';b.className='wa-help';b.setAttribute('role','dialog');b.setAttribute('aria-label','Abrir WhatsApp');
+  b.innerHTML='<p><b>Não abriu?</b> Se aparecer o aviso “Ir para WhatsApp?”, toque em <b>Continuar</b>.</p><div><a class="btn btn-primary" href="#">Abrir WhatsApp</a><a class="btn btn-ghost" href="#">Usar a página do WhatsApp</a></div><button type="button" aria-label="Fechar">×</button>';
+  var as=b.querySelectorAll('a');
+  as[0].addEventListener('click',function(e){e.preventDefault();e.stopPropagation();location.href=d});
+  as[1].addEventListener('click',function(e){e.preventDefault();e.stopPropagation();location.href=web});
+  b.querySelector('button').addEventListener('click',function(){b.remove()});
+  document.body.appendChild(b);setTimeout(function(){b.remove()},20000)}
  window.SPY_WA=abrir;
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="whatsapp.com/send"]');if(!a)return;e.preventDefault();abrir(a.href)});
 })();
