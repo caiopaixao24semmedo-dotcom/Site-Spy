@@ -721,6 +721,100 @@
   .ind-bar{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:250;background:var(--accent);color:#fff;font-weight:700;font-size:.86rem;padding:9px 16px;border-radius:999px;box-shadow:var(--shadow);max-width:92vw;text-align:center;animation:tabIn .5s ease}
   @media(max-width:600px){.ind-f .btn{flex:1;justify-content:center}}
 
+
+  /* ===== desempenho (rolagem leve) ===== */
+  /* sem desfoque pesado */
+  .hero-glow{filter:none;inset:-30% -36%;background:radial-gradient(closest-side,rgba(255,40,40,.32),rgba(255,40,40,.1) 50%,transparent 72%);will-change:opacity;animation-name:glowO}
+  @keyframes glowO{50%{opacity:.6}}
+  .wsplit .w{filter:none!important}
+  .hero-streaks i{filter:none;left:0;width:30%;transform:rotate(-28deg) translate3d(-140%,0,0);animation-name:streakT;will-change:transform}
+  @keyframes streakT{0%{transform:rotate(-28deg) translate3d(-140%,0,0)}60%,100%{transform:rotate(-28deg) translate3d(460%,0,0)}}
+  /* estrada e brilho só com transform */
+  .road{position:relative;overflow:hidden;background:none!important;animation:none!important}
+  .road::before{content:"";position:absolute;top:0;bottom:0;left:-62px;right:-62px;background:repeating-linear-gradient(90deg,var(--accent) 0 34px,transparent 34px 62px);animation:roadT 1.6s linear infinite;will-change:transform}
+  @keyframes roadT{to{transform:translate3d(62px,0,0)}}
+  .mbar .m-wa::after{left:0;transform:translate3d(-150%,0,0);animation:shineT 3.2s ease-in-out 3}
+  @keyframes shineT{60%,100%{transform:translate3d(350%,0,0)}}
+  .ticker-track{will-change:transform}
+  .seal{will-change:transform}
+  /* animações infinitas com fim */
+  .hero-title .accent-word{animation-iteration-count:3}
+  .whatsapp-float::before{animation-iteration-count:5}
+  /* pausar o que está fora da tela */
+  .anim-off,.anim-off *,.anim-off::before,.anim-off::after,.anim-off *::before,.anim-off *::after{animation-play-state:paused!important}
+  /* textura de fundo numa camada fixa (não repinta ao rolar) */
+  [data-theme="dark"] body,:root:not([data-theme="dark"]) body{background-image:none!important}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;will-change:transform}
+  [data-theme="dark"] body::before{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px)}
+  :root:not([data-theme="dark"]) body::before{background-image:radial-gradient(rgba(18,18,16,.035) 1px,transparent 1px);background-size:4px 4px}
+  .hero-photo img{transition:none}
+  /* celular e tablet: sem vidro fosco e sem efeitos caros */
+  @media (max-width:1080px),(hover:none){
+    header.scrolled{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(243,242,238,.97)}
+    [data-theme="dark"] header.scrolled{background:rgba(11,11,10,.97)}
+    .tint-controls{backdrop-filter:none!important;background:rgba(10,10,12,.86)}
+    .hero-streaks i:nth-child(n+3){display:none}
+    .hero-title .line>span{filter:none!important}
+    .bento-card.spot::before,.spot::before{display:none}
+    .reveal{transition-duration:.55s}
+    .face{box-shadow:none}
+  }
+
+  /* ===== navegação mais curta ===== */
+  .jump{display:none}
+  @media(max-width:1080px){
+    .jump{display:flex;position:fixed;left:0;right:0;top:var(--hh,76px);z-index:99;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+    .jump::-webkit-scrollbar{display:none}
+    .jump.on{transform:none}
+    .jump a{flex:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:.82rem;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+    .jump a.active{background:var(--accent);border-color:var(--accent);color:#fff}
+    body.menu-open .jump,body.gestao-aberta .jump{display:none}
+    main section[id]{scroll-margin-top:calc(var(--hh,76px) + 56px)}
+  }
+  @media(max-width:700px){
+    section{padding:56px 0}
+    .section-head{margin-bottom:26px;gap:12px}
+    .section-head p{font-size:.94rem}
+    h2{font-size:clamp(1.9rem,8.5vw,2.4rem)}
+    .hero{padding-top:104px}
+    .hero-logo-slot{max-width:190px;margin-bottom:16px}
+    .hero-foot{padding:24px 0 30px;margin-top:22px;gap:18px}
+    .stats{margin-bottom:24px}.stat{padding:16px 10px}
+    .ticker-2{display:none}
+    /* serviços em 2 colunas */
+    .bento{grid-template-columns:1fr 1fr!important;gap:10px}
+    .flip-in{min-height:0;height:172px}
+    .face{overflow:hidden}
+    .face.back p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .face.back .svc-cta{padding-top:8px;margin-top:auto;font-size:.8rem}
+    .face{padding:16px 14px}
+    .face h3{font-size:.95rem}
+    .face p{font-size:.8rem}
+    .face .bento-icon{width:38px;height:38px;margin-bottom:12px}
+    .flip-hint{font-size:.68rem;padding-top:10px}
+    .hot-tag{font-size:.58rem;padding:4px 8px;top:8px}
+    /* orçamento compacto */
+    .orc-form{padding:16px;gap:14px}
+    .orc-chips span{padding:8px 12px;font-size:.84rem}
+    /* xpel / guia / garantia */
+    .heat{margin-top:16px}
+    .tbl th,.tbl td{padding:10px 12px}
+    .warranty-inner{gap:18px}
+    /* etapas em 2x2 */
+    .steps{grid-template-columns:1fr 1fr!important;gap:18px 12px}
+    .steps::before,.steps::after{display:none}
+    .step{display:block!important}
+    .step-n{width:44px;height:44px;font-size:1.1rem;margin-bottom:10px!important;box-shadow:none}
+    .step h3{font-size:.98rem}.step p{font-size:.84rem}
+    /* trabalhos / loja / rodapé */
+    .ba-note{margin-bottom:18px}
+    .domicilio-graphic iframe{height:240px}
+    #faq{padding:56px 0}
+    .faq-list details{padding:14px 0}
+    footer{padding:40px 0 100px}
+    .f-grid{gap:18px}
+    .f-big{display:none}
+  }
 </style>
 </head>
 <body>
@@ -750,6 +844,7 @@
     </div>
   </nav>
 </header>
+<nav class="jump" id="jump" aria-label="Atalhos"><a href="#servicos">Serviços</a><a href="#orcamento">Orçamento</a><a href="#xpel">Película</a><a href="#trabalhos">Trabalhos</a><a href="#avaliacoes">Avaliações</a><a href="#loja">Endereço</a><a href="#faq">Dúvidas</a></nav>
 <nav class="m-menu" id="mMenu" aria-label="Menu"><div class="mm-links"><a href="#servicos" style="--i:0">Serviços</a><a href="#orcamento" style="--i:1">Orçamento</a><a href="#xpel" style="--i:1">Película XPEL</a><a href="#trabalhos" style="--i:2">Trabalhos</a><a href="#avaliacoes" style="--i:3">Avaliações</a><a href="#como" style="--i:4">Como funciona</a><a href="#loja" style="--i:5">Localização</a><a href="#faq" style="--i:6">Dúvidas</a></div><a class="btn btn-primary mm-wa" href="https://wa.me/5511978261099?text=Oi!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento.">Orçamento no WhatsApp</a></nav>
 
 
@@ -1042,29 +1137,6 @@
         <div class="tw-foot">
           <div class="tw-dots" id="twDots" role="tablist" aria-label="Escolher avaliação"></div>
           <a class="tw-link" href="https://maps.app.goo.gl/PoPT7H4gj53HoffJ8" target="_blank" rel="noopener">Ver todas no Google →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="porque" class="why">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 class="reveal">Por que escolher<br>a SPY Film</h2>
-        </div>
-      </div>
-      <div class="why-rows">
-        <div class="why-row reveal">
-          <h3>Loja própria</h3>
-          <p>Estrutura própria na Estrada Itaquera Guaianazes, 1994, em Guaianases, Zona Leste. É só agendar e trazer o carro.</p>
-        </div>
-        <div class="why-row reveal">
-          <h3>Tudo em um só lugar</h3>
-          <p>De insulfilm a multimídia, resolve vários serviços numa única visita.</p>
-        </div>
-        <div class="why-row reveal">
-          <h3>Orçamento sem enrolação</h3>
-          <p>Fala direto pelo WhatsApp e recebe o valor na hora, sem burocracia.</p>
         </div>
       </div>
     </div>
@@ -1401,9 +1473,10 @@
   if(seen||RM||location.hash==='#gestao'){ld.remove()}else{try{sessionStorage.setItem('spy-ld','1')}catch(e){}setTimeout(function(){ld.classList.add('done');setTimeout(function(){ld.remove()},600)},1100)}}
  // 2 cursor
  if(FINE&&!RM){var d=document.querySelector('.cur-dot'),r=document.querySelector('.cur-ring'),mx=0,my=0,rx=0,ry=0;
-  addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;B.classList.add('cur-on');d.style.transform='translate('+mx+'px,'+my+'px)'});
+  addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;if(!B.classList.contains('cur-on'))B.classList.add('cur-on');d.style.transform='translate3d('+mx+'px,'+my+'px,0)'},{passive:true});
   document.addEventListener('pointerleave',function(){B.classList.remove('cur-on')});
-  (function loop(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;r.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(loop)})();
+  var run=false;function loop(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;r.style.transform='translate3d('+rx+'px,'+ry+'px,0)';if(Math.abs(mx-rx)+Math.abs(my-ry)>.5)requestAnimationFrame(loop);else run=false}
+  addEventListener('pointermove',function(){if(!run){run=true;requestAnimationFrame(loop)}},{passive:true});
   document.addEventListener('pointerover',function(e){B.classList.toggle('cur-big',!!(e.target.closest&&e.target.closest('a,button,.flip,.ba-slider,input,summary')))});}
  // 5 virar cards (toque)
  document.querySelectorAll('.flip').forEach(function(c){
@@ -1512,6 +1585,25 @@
  window.waURL=function(u){var p=parts(u);return p?build(p):u};
  function fix(){document.querySelectorAll('a[href^="https://wa.me/"],a[href*="whatsapp.com/send"]').forEach(function(a){var p=parts(a.getAttribute('href'));if(p){a.setAttribute('href',build(p));a.removeAttribute('target')}})}
  fix();window.waFix=fix;
+})();
+</script>
+<script>
+/* pausa animações fora da tela */
+(function(){if(!('IntersectionObserver' in window))return;
+ var sel='.hero,.ticker,.road,#garantia,.heat,.stats,#avaliacoes,.hero-photo-wrap';
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anim-off',!e.isIntersecting)})},{rootMargin:'100px 0px'});
+ document.querySelectorAll(sel).forEach(function(el){io.observe(el)});
+ document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('anim-off',document.hidden)});
+})();
+</script>
+<script>
+/* barra de atalhos: aparece depois do topo, marca a seção atual */
+(function(){var j=document.getElementById('jump');if(!j)return;var H=document.getElementById('siteHeader');
+ function hh(){document.documentElement.style.setProperty('--hh',(H?H.offsetHeight:76)+'px')}hh();addEventListener('resize',hh);
+ var t=false;addEventListener('scroll',function(){if(t)return;t=true;requestAnimationFrame(function(){j.classList.toggle('on',scrollY>innerHeight*.6);t=false})},{passive:true});
+ var L=[].slice.call(j.querySelectorAll('a'));
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var id='#'+e.target.id;L.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on&&j.scrollWidth>j.clientWidth)j.scrollTo({left:a.offsetLeft-14,behavior:'smooth'})})})},{rootMargin:'-40% 0px -55% 0px'});
+ L.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
 })();
 </script>
 </body>
