@@ -709,6 +709,17 @@
   .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;font-size:.88rem;opacity:0;transition:all .3s;z-index:600;pointer-events:none}
   .toast.on{opacity:1;transform:translate(-50%,0)}
   @media (prefers-reduced-motion:reduce){.seal{animation:none}.hl{transition:none;background-size:100% 100%}.tab-p{animation:none}html{scroll-behavior:auto}}
+
+  /* indicação */
+  .ind{max-width:560px;margin:34px auto 0;border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card);text-align:left}
+  .ind-t{font-weight:800;font-size:1.1rem;margin-bottom:6px}
+  .ind-d{color:var(--ink-dim);font-size:.9rem;line-height:1.55;margin-bottom:14px}
+  .ind-f{display:flex;gap:10px;flex-wrap:wrap}
+  .ind-f input{flex:1 1 180px;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+  .ind-f input:focus{border-color:var(--accent);outline:none}
+  .ind-f .btn{flex:0 0 auto}
+  .ind-bar{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:250;background:var(--accent);color:#fff;font-weight:700;font-size:.86rem;padding:9px 16px;border-radius:999px;box-shadow:var(--shadow);max-width:92vw;text-align:center;animation:tabIn .5s ease}
+  @media(max-width:600px){.ind-f .btn{flex:1;justify-content:center}}
 </style>
 </head>
 <body>
@@ -752,7 +763,7 @@
       </div>
       <div class="hero-photo-wrap" id="heroTilt"><div class="hero-glow" aria-hidden="true"></div><div class="hero-photo">
         <img fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=700&q=75" alt="Insulfilm aplicado em vidro de carro">
-      </div><div class="hero-badge" aria-hidden="true"><b>30</b><span>anos de<br>loja</span></div></div>
+      </div><div class="hero-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="30" height="30"><path d="M5 17h14M3 13l2-5.5A2 2 0 0 1 6.9 6h10.2a2 2 0 0 1 1.9 1.5L21 13v4H3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>Atendemos<br>qualquer carro</span></div></div>
     </div>
     <div class="wrap hero-foot">
       <p class="hero-lead">Instalação de insulfilm, multimídia, alarme, módulo de vidro e envelopamento de teto. Venha até a nossa loja: Estrada Itaquera Guaianazes, 1994, São Paulo.</p>
@@ -771,7 +782,7 @@
   <div class="stats wrap" aria-label="Números da SPY Film">
     <div class="stat reveal"><b data-to="4.8" data-dec="1">0</b><span>nota no Google</span></div>
     <div class="stat reveal"><b data-to="222">0</b><span>avaliações de clientes</span></div>
-    <div class="stat reveal"><b data-to="30" data-suf="+">0</b><span>anos de loja</span></div>
+    <div class="stat reveal"><b data-to="100" data-suf="%">0</b><span>dos serviços com garantia</span></div>
     <div class="stat reveal"><b data-to="6">0</b><span>serviços num só lugar</span></div>
   </div>
 
@@ -791,7 +802,7 @@
         <div>
           <h2 class="reveal">Tudo que seu<br>carro precisa</h2>
         </div>
-        <p class="reveal">Instalações completas na nossa loja, com equipamento próprio e acabamento profissional.</p>
+        <p class="reveal">Atendemos qualquer carro. Instalações completas na nossa loja, com equipamento próprio e acabamento profissional.</p>
       </div>
       <div class="bento">
         <div class="bento-card spot reveal flip" tabindex="0"><span class="hot-tag">Destaque</span>
@@ -1094,6 +1105,7 @@
         <details><summary>O insulfilm tem garantia?</summary><p>Sim. Toda instalação sai com garantia contra bolhas, descolamento e defeito de aplicação.</p></details>
         <details><summary>Qual a claridade (VLT) certa para o meu carro?</summary><p>Varia conforme o vidro e a legislação de trânsito. Use o simulador da seção XPEL para ver o efeito e peça orientação no WhatsApp antes de escolher.</p></details>
         <details><summary>Como peço o orçamento?</summary><p>Clique em “Pedir orçamento” no serviço que você quer. Abre o WhatsApp já com a mensagem pronta.</p></details>
+        <details><summary>Vocês atendem qualquer carro?</summary><p>Sim. Atendemos qualquer marca e modelo, de hatch a picape. Conte o modelo no orçamento para a gente já separar o material certo.</p></details>
         <details><summary>Vocês vão até a minha casa?</summary><p>Não. Todos os serviços são feitos na loja, com equipamento próprio.</p></details>
       </div>
     </div>
@@ -1106,7 +1118,11 @@
         Chamar no WhatsApp
       </a>
       <span class="phone-big">11 97826-1099</span>
-      <button class="share-btn" id="shareBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Indicar para um amigo</button>
+      <div class="ind reveal" id="indicar">
+        <p class="ind-t">Indique a SPY Film</p>
+        <p class="ind-d">Gere seu link e mande para um amigo. Quando ele pedir orçamento, seu nome vai junto na mensagem, e a loja sabe que a indicação foi sua.</p>
+        <form class="ind-f" id="indForm"><label class="sr-only" for="indNome">Seu nome</label><input id="indNome" type="text" placeholder="Seu nome" autocomplete="given-name" required maxlength="40"><button class="btn btn-primary" type="submit">Gerar link e enviar</button></form>
+      </div>
       <a class="cta-end" href="https://www.google.com/maps/dir/?api=1&amp;destination=Spy+Film,+Estr.+Itaquera+Guaianazes,+1994+-+Guaianases,+S%C3%A3o+Paulo+-+SP,+08420-000" target="_blank" rel="noopener">Estrada Itaquera Guaianazes, 1994 · Guaianases, São Paulo - SP</a>
     </div>
   </section>
@@ -1439,6 +1455,7 @@
    L.push('Carro: '+(v('carro')||'não informado')+' ('+v('tipo')+')');
    if(v('dia')){var d=v('dia').split('-');L.push('Dia preferido: '+d[2]+'/'+d[1]+' · '+v('periodo').toLowerCase())}else L.push('Horário: '+v('periodo').toLowerCase());
    if(v('obs'))L.push('Obs.: '+v('obs'));
+   if(window.SPY_IND)L.push('Indicação de: '+window.SPY_IND);
    try{window.va('event',{name:'Orçamento enviado',data:{servicos:sv.join(', ')}})}catch(_){}
    go(WA+encodeURIComponent(L.join('\n')))});
  }
@@ -1449,7 +1466,7 @@
  function sel(t,foc){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(foc)t.focus()}
  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){e.preventDefault();sel(tabs[(i+k+tabs.length)%tabs.length],true)}})});
  // 23 destaque de palavras
- var W=['garantia','equipamento próprio','acabamento profissional','na loja','sem burocracia','WhatsApp'];
+ var W=['qualquer carro','garantia','equipamento próprio','acabamento profissional','na loja','sem burocracia','WhatsApp'];
  var re=new RegExp('('+W.join('|')+')','i'),hio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');hio.unobserve(e.target)}})},{threshold:1});
  document.querySelectorAll('main .section-head p, main .why-row p, main .warranty p').forEach(function(p){
   if(p.querySelector('.hl'))return;[].slice.call(p.childNodes).some(function(n){if(n.nodeType!==3)return false;var m=n.textContent.match(re);if(!m)return false;
@@ -1461,6 +1478,25 @@
  if(sb)sb.addEventListener('click',function(){var d={title:'SPY Film',text:'Insulfilm, som e alarme em Guaianases. Recomendo a SPY Film:',url:'https://spy-film.vercel.app/'};
   try{window.va('event',{name:'Compartilhar'})}catch(_){}
   if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(d.url).then(function(){tst('Link copiado!')},function(){go('https://api.whatsapp.com/send?text='+encodeURIComponent(d.text+' '+d.url))})}else go('https://api.whatsapp.com/send?text='+encodeURIComponent(d.text+' '+d.url))});
+})();
+</script>
+<script>
+(function(){
+ var KEY='spy-ind',nome=null;
+ try{var q=new URLSearchParams(location.search).get('indicacao');if(q){nome=q.replace(/[^\p{L}\p{N} .'-]/gu,'').trim().slice(0,40);sessionStorage.setItem(KEY,nome)}else nome=sessionStorage.getItem(KEY)}catch(e){}
+ if(nome){
+  var tag=' (Indicação de '+nome+')';
+  document.querySelectorAll('a[href*="api.whatsapp.com/send?phone="]').forEach(function(a){var h=a.getAttribute('href');a.setAttribute('href',h.indexOf('text=')>-1?h+encodeURIComponent(tag):h+'&text='+encodeURIComponent('Olá! Vim pelo site.'+tag))});
+  window.SPY_IND=nome;
+  var b=document.createElement('div');b.className='ind-bar';b.setAttribute('role','status');b.textContent='Você chegou por indicação de '+nome;document.body.appendChild(b);setTimeout(function(){b.remove()},6000);
+  try{window.va('event',{name:'Visita por indicação'})}catch(e){}
+ }
+ var f=document.getElementById('indForm');
+ if(f)f.addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('indNome').value.trim();if(!n)return;
+  var url='https://spy-film.vercel.app/?indicacao='+encodeURIComponent(n),txt='Recomendo a SPY Film para insulfilm, som e alarme. Pede o orçamento por aqui: ';
+  try{window.va('event',{name:'Indicação gerada'})}catch(_){}
+  if(navigator.share){navigator.share({title:'SPY Film',text:txt,url:url}).catch(function(){})}
+  else location.href='https://api.whatsapp.com/send?text='+encodeURIComponent(txt+url)});
 })();
 </script>
 </body>
