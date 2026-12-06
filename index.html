@@ -1437,7 +1437,7 @@
 <script>
 (function(){
  var WA='https://api.whatsapp.com/send?phone=5511978261099&text=';
- function go(url){location.href=url}
+ function go(url){if(window.SPY_WA&&url.indexOf('whatsapp.com')>-1)window.SPY_WA(url);else location.href=url}
  // 49 medição de cliques
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href'),sec=(a.closest('section,header,footer,.mbar,nav')||{}).id||(a.closest('.mbar')?'barra-celular':a.closest('footer')?'rodape':'outro');
   try{if(h.indexOf('whatsapp')>-1)window.va('event',{name:'WhatsApp',data:{origem:sec}});else if(h.indexOf('tel:')===0)window.va('event',{name:'Ligar',data:{origem:sec}});else if(h.indexOf('maps')>-1)window.va('event',{name:'Como chegar',data:{origem:sec}})}catch(_){}} ,true);
@@ -1496,7 +1496,22 @@
   var url='https://spy-film.vercel.app/?indicacao='+encodeURIComponent(n),txt='Recomendo a SPY Film para insulfilm, som e alarme. Pede o orçamento por aqui: ';
   try{window.va('event',{name:'Indicação gerada'})}catch(_){}
   if(navigator.share){navigator.share({title:'SPY Film',text:txt,url:url}).catch(function(){})}
-  else location.href='https://api.whatsapp.com/send?text='+encodeURIComponent(txt+url)});
+  else{var w='https://api.whatsapp.com/send?text='+encodeURIComponent(txt+url);if(window.SPY_WA)window.SPY_WA(w);else location.href=w}});
+})();
+</script>
+<script>
+/* Abre o app do WhatsApp direto no celular (sem a página intermediária) */
+(function(){
+ var MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+ if(!MOB)return;
+ function deep(u){try{var x=new URL(u,location.href);if(!/whatsapp\.com$/.test(x.hostname))return null;var q=new URLSearchParams(x.search),ph=q.get('phone'),t=q.get('text');
+  return 'whatsapp://send?'+(ph?'phone='+ph:'')+(t?(ph?'&':'')+'text='+encodeURIComponent(t):'')}catch(e){return null}}
+ function abrir(web){var d=deep(web);if(!d){location.href=web;return}
+  var saiu=false,h=function(){if(document.hidden)saiu=true};document.addEventListener('visibilitychange',h);
+  location.href=d;
+  setTimeout(function(){document.removeEventListener('visibilitychange',h);if(!saiu&&!document.hidden)location.href=web},1800)}
+ window.SPY_WA=abrir;
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="whatsapp.com/send"]');if(!a)return;e.preventDefault();abrir(a.href)});
 })();
 </script>
 </body>
