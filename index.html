@@ -1522,14 +1522,19 @@
   f.addEventListener('change',upd);
   f.addEventListener('submit',function(e){e.preventDefault();var sv=[].map.call(f.querySelectorAll('input[name=svc]:checked'),function(i){return i.value});
    if(!sv.length){err.hidden=false;f.querySelector('input[name=svc]').focus();return}
-   var v=function(n){return (f.elements[n].value||'').trim()},L=['Olá! Vim pelo site e quero um orçamento.'];
-   if(v('nome'))L.push('Nome: '+v('nome'));
-   L.push('Serviço: '+sv.join(', '));
-   if(!film.hidden)L.push('Película: VLT '+v('vlt').replace('Ainda não sei','a definir')+' · cor '+v('cor').replace('Ainda não sei','a definir').toLowerCase());
-   L.push('Carro: '+(v('carro')||'não informado')+' ('+v('tipo')+')');
-   if(v('dia')){var d=v('dia').split('-');L.push('Dia preferido: '+d[2]+'/'+d[1]+' · '+v('periodo').toLowerCase())}else L.push('Horário: '+v('periodo').toLowerCase());
-   if(v('obs'))L.push('Obs.: '+v('obs'));
-   if(window.SPY_IND)L.push('Indicação de: '+window.SPY_IND);
+   var v=function(n){return (f.elements[n].value||'').trim()},ad=function(t){return t==='Ainda não sei'?'a definir':t};
+   var L=['Olá! Vim pelo site e quero um orçamento 👋',''];
+   L.push('*📋 PEDIDO DE ORÇAMENTO*','');
+   if(v('nome'))L.push('👤 *Nome:* '+v('nome'));
+   L.push('🛠️ *Serviço:* '+sv.join(', '));
+   if(!film.hidden)L.push('🎞️ *Película:* VLT '+ad(v('vlt'))+' · cor '+ad(v('cor')).toLowerCase());
+   L.push('🚗 *Carro:* '+(v('carro')||'não informado')+' ('+v('tipo')+')');
+   L.push('');
+   if(v('dia')){var d=v('dia').split('-'),dt=new Date(+d[0],+d[1]-1,+d[2]),ds=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][dt.getDay()];
+    L.push('📅 *Dia preferido:* '+d[2]+'/'+d[1]+' ('+ds+')');L.push('🕐 *Período:* '+v('periodo').toLowerCase())}
+   else L.push('🕐 *Horário:* '+v('periodo').toLowerCase());
+   if(v('obs')){L.push('');L.push('📝 *Observação:* '+v('obs'))}
+   if(window.SPY_IND){L.push('');L.push('🤝 *Indicação de:* '+window.SPY_IND)}
    try{window.va('event',{name:'Orçamento enviado',data:{servicos:sv.join(', ')}})}catch(_){}
    go(WA+encodeURIComponent(L.join('\n')))});
  }
