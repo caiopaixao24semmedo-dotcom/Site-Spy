@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Teste WhatsApp · SPY Film</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#0b0b0a;color:#f4f3ee;margin:0;padding:24px 18px 60px;line-height:1.5}
+  h1{font-size:1.3rem;margin:0 0 6px}
+  p{color:#a7a49b;font-size:.92rem;margin:0 0 18px}
+  a.t{display:block;background:#1d1c19;border:1px solid #333;border-radius:14px;padding:16px;margin-bottom:12px;color:#f4f3ee;text-decoration:none}
+  a.t b{display:block;font-size:1.25rem;color:#ff3b3b}
+  a.t span{font-size:.82rem;color:#a7a49b;word-break:break-all}
+  .ua{font-size:.72rem;color:#77746c;word-break:break-all;margin-top:24px;border-top:1px solid #333;padding-top:12px}
+</style>
+</head>
+<body>
+<h1>Teste do WhatsApp</h1>
+<p>Toque em cada botão, um de cada vez. Depois de cada um, volte para esta página e anote quais abriram a conversa com a mensagem "Teste".</p>
+
+<a class="t" href="https://wa.me/5511978261099?text=Teste%201"><b>1</b><span>wa.me (link oficial)</span></a>
+<a class="t" href="https://api.whatsapp.com/send?phone=5511978261099&amp;text=Teste%202"><b>2</b><span>api.whatsapp.com</span></a>
+<a class="t" href="whatsapp://send?phone=5511978261099&amp;text=Teste%203"><b>3</b><span>whatsapp:// (abre o app direto)</span></a>
+<a class="t" href="intent://send/?phone=5511978261099&amp;text=Teste%204#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=https%3A%2F%2Fwa.me%2F5511978261099%3Ftext%3DTeste%25204;end"><b>4</b><span>intent Android (WhatsApp normal)</span></a>
+<a class="t" href="intent://send/?phone=5511978261099&amp;text=Teste%205#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url=https%3A%2F%2Fwa.me%2F5511978261099%3Ftext%3DTeste%25205;end"><b>5</b><span>intent Android (WhatsApp Business)</span></a>
+
+<div class="ua" id="ua"></div>
+<script>document.getElementById('ua').textContent='Aparelho: '+navigator.userAgent;</script>
+</body>
+</html>
