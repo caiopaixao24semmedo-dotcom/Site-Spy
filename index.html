@@ -816,6 +816,14 @@
     .f-big{display:none}
   }
 </style>
+<script>window.SPY_VER='20261206090415';</script>
+<script>
+/* se existir versão nova publicada, recarrega uma vez */
+(function(){function chk(){try{fetch('/?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SPY_VER='(\d+)'/);
+ if(m&&m[1]!==window.SPY_VER){var k='spy-rl-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.reload()}}}).catch(function(){})}catch(e){}}
+ if(location.protocol.indexOf('http')===0){chk();addEventListener('pageshow',function(e){if(e.persisted)chk()});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})}
+})();
+</script>
 </head>
 <body>
 
