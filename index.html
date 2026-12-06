@@ -763,9 +763,9 @@
   /* ===== navegação mais curta ===== */
   .jump{display:none}
   @media(max-width:1080px){
-    .jump{display:flex;position:fixed;left:0;right:0;top:var(--hh,76px);z-index:99;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+    .jump{display:flex;position:fixed;left:0;right:0;top:var(--hh,76px);z-index:99;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-12px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility .25s}
     .jump::-webkit-scrollbar{display:none}
-    .jump.on{transform:none}
+    .jump.on{transform:none;opacity:1;visibility:visible;pointer-events:auto}
     .jump a{flex:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:.82rem;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
     .jump a.active{background:var(--accent);border-color:var(--accent);color:#fff}
     body.menu-open .jump,body.gestao-aberta .jump{display:none}
