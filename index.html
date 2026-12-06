@@ -852,8 +852,16 @@
   :root:not([data-theme="dark"]) .mbar{box-shadow:0 -8px 24px -12px rgba(0,0,0,.25)}
   .g-stars,.ht-s,.flip-hint{white-space:nowrap}
   .g-badge{flex-wrap:nowrap}
+  /* só a barra de atalhos fica presa ao rolar (celular/tablet) */
+  @media(max-width:1080px){
+    #siteHeader{transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}
+    body.hdr-hide #siteHeader{transform:translateY(-105%)}
+    body.hdr-hide .jump{top:0;padding-top:calc(8px + env(safe-area-inset-top))}
+    main section[id]{scroll-margin-top:64px}
+    body.menu-open #siteHeader{transform:none}
+  }
 </style>
-<script>window.SPY_VER='20261206095912';</script>
+<script>window.SPY_VER='20261206100412';</script>
 <script>
 /* se existir versão nova publicada, recarrega uma vez */
 (function(){function chk(){try{fetch('/?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SPY_VER='(\d+)'/);
@@ -1016,7 +1024,7 @@
           <div class="orc-row"><label>Nome<input name="nome" type="text" autocomplete="given-name" placeholder="Como podemos te chamar?"></label><label>Observação<input name="obs" type="text" placeholder="Opcional"></label></div>
         </fieldset>
         <div class="orc-send"><button class="btn btn-primary" type="submit">Enviar no WhatsApp</button><a class="btn btn-ghost" href="tel:+5511978261099">Prefiro ligar</a></div>
-        <p class="ver-tag">versão 06/12 09:59</p>
+        <p class="ver-tag">versão 06/12 10:04</p>
         <p class="orc-note">O dia escolhido é uma preferência: a loja confirma o horário pelo WhatsApp.</p>
       </form>
     </div>
@@ -1653,7 +1661,7 @@
 /* barra de atalhos: aparece depois do topo, marca a seção atual */
 (function(){var j=document.getElementById('jump');if(!j)return;var H=document.getElementById('siteHeader');
  function hh(){document.documentElement.style.setProperty('--hh',(H?H.offsetHeight:76)+'px')}hh();addEventListener('resize',hh);
- var t=false;addEventListener('scroll',function(){if(t)return;t=true;requestAnimationFrame(function(){j.classList.toggle('on',scrollY>innerHeight*.6);t=false})},{passive:true});
+ var t=false;addEventListener('scroll',function(){if(t)return;t=true;requestAnimationFrame(function(){var on=scrollY>innerHeight*.6;j.classList.toggle('on',on);document.body.classList.toggle('hdr-hide',on&&innerWidth<=1080);t=false})},{passive:true});
  var L=[].slice.call(j.querySelectorAll('a'));
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var id='#'+e.target.id;L.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on&&j.scrollWidth>j.clientWidth)j.scrollTo({left:a.offsetLeft-14,behavior:'smooth'})})})},{rootMargin:'-40% 0px -55% 0px'});
  L.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
