@@ -1047,8 +1047,10 @@
   .ld-stage.flash::after{content:"";position:absolute;inset:-30%;background:radial-gradient(closest-side,rgba(255,220,170,.55),transparent);animation:ldFlash .5s ease-out forwards;pointer-events:none}
   @keyframes ldFlash{from{opacity:1}to{opacity:0}}
   .ld-tag{animation-delay:2.05s!important}
+  .ld-stage{width:min(520px,92vw)!important}
+  .ld-in img{width:100%!important}
 </style>
-<script>window.SPY_VER='20261207072814';</script>
+<script>window.SPY_VER='20261207073028';</script>
 <script>
 /* se existir versão nova publicada, recarrega uma vez */
 (function(){function chk(){try{fetch('/?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SPY_VER='(\d+)'/);
@@ -1224,7 +1226,7 @@
         </fieldset>
         <div class="stp-nav" id="stpNav"><button type="button" class="btn btn-ghost" id="stpBack">Voltar</button><button type="button" class="btn btn-primary" id="stpNext">Continuar</button></div>
         <div class="orc-send" data-step="4"><button class="btn btn-primary" type="submit">Enviar no WhatsApp</button><a class="btn btn-ghost" href="tel:+5511978261099">Prefiro ligar</a></div>
-        <p class="ver-tag">versão 07/12 07:28</p>
+        <p class="ver-tag">versão 07/12 07:30</p>
         <p class="orc-note">O dia escolhido é uma preferência: a loja confirma o horário pelo WhatsApp.</p>
       </form>
     </div>
