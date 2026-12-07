@@ -533,7 +533,7 @@
   #loader{position:fixed;inset:0;z-index:700;background:#0b0b0a;display:flex;align-items:center;justify-content:center;transition:opacity .5s,visibility .5s}
   #loader.done{opacity:0;visibility:hidden}
   .ld-in{display:flex;flex-direction:column;align-items:center;gap:22px}
-  .ld-in img{width:min(220px,55vw);border-radius:12px;animation:ldGlow 1.2s ease-in-out infinite alternate}
+  .ld-in img{width:min(340px,78vw);border-radius:12px;animation:ldGlow 1.2s ease-in-out infinite alternate}
   @keyframes ldGlow{from{filter:drop-shadow(0 0 0 rgba(229,17,26,0))}to{filter:drop-shadow(0 0 24px rgba(229,17,26,.6))}}
   .ld-bar{width:140px;height:2px;background:rgba(255,255,255,.12);overflow:hidden;border-radius:2px}
   .ld-bar i{display:block;height:100%;width:40%;background:var(--accent);animation:ldBar 1s ease-in-out infinite}
@@ -994,8 +994,14 @@
   ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
   @media (prefers-reduced-motion:reduce){.stp-in,.done,.done-card{animation:none}}
   .my-ped[hidden],.slot-wait[hidden]{display:none!important}
+
+  /* correções 07/12 */
+  .seal text{font-size:12.5px!important;letter-spacing:0!important}
+  .ticker-2 .ticker-track span{color:var(--ink-dim)!important;-webkit-text-stroke:0!important;font-size:1.15rem!important;opacity:.9}
+  .ld-bar{width:180px!important}
+  .ld-bar i{animation-duration:1.4s!important}
 </style>
-<script>window.SPY_VER='20261206103534';</script>
+<script>window.SPY_VER='20261207071926';</script>
 <script>
 /* se existir versão nova publicada, recarrega uma vez */
 (function(){function chk(){try{fetch('/?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SPY_VER='(\d+)'/);
@@ -1072,8 +1078,8 @@
 
   <div class="ticker">
     <div class="ticker-track" id="tickerTrack">
-      <span>Insulfilm</span><span>Multimídia</span><span>Alarme</span><span>Módulo de Vidro</span><span>Envelope de Teto</span><span>Vidro Elétrico</span>
-      <span>Insulfilm</span><span>Multimídia</span><span>Alarme</span><span>Módulo de Vidro</span><span>Envelope de Teto</span><span>Vidro Elétrico</span>
+      <span>Insulfilm</span><span>Multimídia</span><span>Alarme</span><span>Módulo de Vidro</span><span>Envelopamento de Teto</span><span>Vidro Elétrico</span>
+      <span>Insulfilm</span><span>Multimídia</span><span>Alarme</span><span>Módulo de Vidro</span><span>Envelopamento de Teto</span><span>Vidro Elétrico</span>
     </div>
   </div>
   <div class="ticker ticker-2" aria-hidden="true">
@@ -1171,7 +1177,7 @@
         </fieldset>
         <div class="stp-nav" id="stpNav"><button type="button" class="btn btn-ghost" id="stpBack">Voltar</button><button type="button" class="btn btn-primary" id="stpNext">Continuar</button></div>
         <div class="orc-send" data-step="4"><button class="btn btn-primary" type="submit">Enviar no WhatsApp</button><a class="btn btn-ghost" href="tel:+5511978261099">Prefiro ligar</a></div>
-        <p class="ver-tag">versão 06/12 10:35</p>
+        <p class="ver-tag">versão 07/12 07:19</p>
         <p class="orc-note">O dia escolhido é uma preferência: a loja confirma o horário pelo WhatsApp.</p>
       </form>
     </div>
@@ -1256,7 +1262,7 @@
 
   <section id="garantia" class="warranty">
     <div class="wrap warranty-inner">
-      <div class="warranty-icon reveal"><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sealP" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text><textPath href="#sealP">GARANTIA EM TODO SERVIÇO • SPY FILM • GARANTIA EM TODO SERVIÇO • SPY FILM • </textPath></text></svg>
+      <div class="warranty-icon reveal"><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sealP" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text><textPath href="#sealP" textLength="505" lengthAdjust="spacing">GARANTIA EM TODO SERVIÇO • SPY FILM •&#160;</textPath></text></svg>
         <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M50 8 L85 24 L85 50 Q85 76 50 92 Q15 76 15 50 L15 24 Z" stroke="currentColor" stroke-width="4"/>
           <path d="M34 50 L45 61 L68 38" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -1671,9 +1677,9 @@
  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches,B=document.body;
  // 3 abertura
  var ld=document.getElementById('loader'),seen=false;
- try{seen=sessionStorage.getItem('spy-ld')==='1'}catch(e){}
+ 
  if(ld){var bi=document.querySelector('.brand img');if(bi)document.getElementById('ldLogo').src=bi.src;
-  if(seen||RM||location.hash==='#gestao'){ld.remove()}else{try{sessionStorage.setItem('spy-ld','1')}catch(e){}setTimeout(function(){ld.classList.add('done');setTimeout(function(){ld.remove()},600)},1100)}}
+  if(RM||location.hash==='#gestao'){ld.remove()}else{setTimeout(function(){ld.classList.add('done');setTimeout(function(){ld.remove()},600)},2200)}}
  // 2 cursor
  if(FINE&&!RM){var d=document.querySelector('.cur-dot'),r=document.querySelector('.cur-ring'),mx=0,my=0,rx=0,ry=0;
   addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;if(!B.classList.contains('cur-on'))B.classList.add('cur-on');d.style.transform='translate3d('+mx+'px,'+my+'px,0)'},{passive:true});
